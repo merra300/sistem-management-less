@@ -1,0 +1,17 @@
+# Abaikan folder vendor atau dependensi lain
+/vendor/
+/node_modules/
+
+# Abaikan file konfigurasi lingkungan lokal (jika ada)
+.env
+.env.local
+
+# Abaikan file database SQL (opsional, jika tidak ingin di-share)
+*.sql
+database/backup/
+
+# Abaikan file log, cache, dan file sistem OS
+*.log
+cache/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,400 @@
+
+/* =========================
+   RUANG NADA - CUSTOM CSS
+========================= */
+
+:root {
+    --green: #173f35;
+    --green-light: #245849;
+    --cream: #f8f6ef;
+    --orange: #e58b45;
+    --dark: #252b28;
+    --gray: #6b726e;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--dark);
+    background-color: #ffffff;
+}
+
+/* Navbar */
+.bg-cream {
+    background-color: var(--cream);
+}
+
+.navbar {
+    padding: 18px 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-brand {
+    color: var(--green);
+    font-size: 23px;
+}
+
+.brand-icon {
+    color: var(--orange);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--orange);
+}
+
+/* Button */
+.btn-main {
+    background-color: var(--green);
+    color: white;
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-weight: 600;
+}
+
+.btn-main:hover {
+    background-color: var(--green-light);
+    color: white;
+    border-color: var(--green-light);
+}
+
+.btn-outline-main {
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-weight: 600;
+}
+
+.btn-outline-main:hover {
+    background-color: var(--green);
+    color: white;
+}
+
+/* Hero */
+.hero-section {
+    background-color: var(--cream);
+    overflow: hidden;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--green);
+}
+
+.hero-title span {
+    color: var(--orange);
+}
+
+.hero-description {
+    color: var(--gray);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.hero-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--green);
+    font-size: 14px;
+}
+
+.hero-info i {
+    color: var(--orange);
+    margin-right: 5px;
+}
+
+/* Hero Illustration */
+.hero-visual {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-circle {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background-color: var(--green);
+    color: var(--cream);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 120px;
+    box-shadow: 20px 20px 0 rgba(229, 139, 69, 0.25);
+}
+
+.floating-note {
+    position: absolute;
+    color: var(--orange);
+    font-size: 42px;
+}
+
+.note-one {
+    top: 45px;
+    right: 15%;
+}
+
+.note-two {
+    bottom: 85px;
+    left: 15%;
+}
+
+.hero-caption {
+    position: absolute;
+    bottom: 15px;
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* General Section */
+.section-padding {
+    padding: 90px 0;
+}
+
+.section-label {
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.section-title {
+    color: var(--green);
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.section-description {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+/* About */
+.about-visual {
+    min-height: 350px;
+    background-color: var(--cream);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--green);
+}
+
+.about-visual i {
+    font-size: 130px;
+    color: var(--orange);
+}
+
+.about-decoration {
+    margin-top: 15px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+/* Program */
+.program-section {
+    background-color: var(--cream);
+}
+
+.program-card {
+    background-color: white;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #e9e5dc;
+    transition: 0.3s;
+}
+
+.program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+.program-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--cream);
+    color: var(--orange);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.program-card h4 {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.program-card p {
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+.program-tag {
+    display: inline-block;
+    background-color: #edf3ef;
+    color: var(--green);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Pricing */
+.price-card {
+    padding: 40px;
+    border: 1px solid #e9e5dc;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+}
+
+.price-label {
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.price-amount {
+    color: var(--green);
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.price-period {
+    color: var(--gray);
+}
+
+.price-divider {
+    height: 1px;
+    background-color: #e9e5dc;
+    margin: 25px 0;
+}
+
+.price-features li {
+    margin-bottom: 18px;
+    color: var(--gray);
+}
+
+.price-features i {
+    color: var(--orange);
+    margin-right: 8px;
+}
+
+/* CTA */
+.cta-section {
+    padding: 75px 0;
+    background-color: var(--green);
+    color: white;
+}
+
+.cta-section h2 {
+    font-weight: 800;
+    font-size: 36px;
+}
+
+.cta-section p {
+    color: #e0e9e3;
+    margin-top: 15px;
+}
+
+/* Footer */
+.footer {
+    padding: 55px 0 25px;
+    background-color: #112e27;
+    color: white;
+}
+
+.footer-description {
+    color: #c4d0c9;
+    max-width: 450px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.footer h6 {
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #c4d0c9;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--orange);
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.2);
+    margin: 35px 0 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 38px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .hero-circle {
+        width: 210px;
+        height: 210px;
+        font-size: 90px;
+    }
+
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .price-card {
+        padding: 28px 20px;
+    }
+
+    .hero-info {
+        gap: 10px;
+    }
+}

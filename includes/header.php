@@ -36,13 +36,13 @@ $siteDescription = $settings['footer_description'] ??
     <title><?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?> | Les Gitar Privat</title>
 
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="/ruangnada/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
 
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/ruangnada/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body>

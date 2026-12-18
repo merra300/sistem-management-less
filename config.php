@@ -2,11 +2,11 @@
 class Database
 {
     private $db;
-    private $servername = "localhost";
-    private $username = "root";
-    private $password = "";
-    private $dbname = "ruang_nada";
-    private $port = "3306";
+    private $servername = "db.fr-roub1.bengt.wasmernet.com";
+    private $username = "user_c0206d01";
+    private $password = "pw_fGUbnuyVYV1KG0B6lovq3dQUp4KA4Uw4";
+    private $dbname = "ruangnada";
+    private $port = "20184";
 
     public function __construct()
     {

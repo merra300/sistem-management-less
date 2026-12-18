@@ -616,7 +616,6 @@ require_once '../include/header.php';
                                                        name="about_baru[title]"
                                                        class="form-control"
                                                        placeholder="Masukkan judul"
-                                                       required>
                                             </div>
 
                                             <div class="mb-3">

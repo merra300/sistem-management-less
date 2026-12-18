@@ -615,7 +615,7 @@ require_once '../include/header.php';
                                                 <input type="text"
                                                        name="about_baru[title]"
                                                        class="form-control"
-                                                       placeholder="Masukkan judul"
+                                                       placeholder="Masukkan judul">
                                             </div>
 
                                             <div class="mb-3">
@@ -631,8 +631,7 @@ require_once '../include/header.php';
                                                 <textarea name="about_baru[content]"
                                                           class="form-control"
                                                           rows="4"
-                                                          placeholder="Masukkan deskripsi"
-                                                          required></textarea>
+                                                          placeholder="Masukkan deskripsi"></textarea>
                                             </div>
 
                                             <div class="mb-3">

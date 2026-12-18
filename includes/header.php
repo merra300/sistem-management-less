@@ -51,10 +51,10 @@ $siteDescription = $settings['footer_description'] ??
 <nav class="navbar navbar-expand-lg navbar-light bg-cream sticky-top">
     <div class="container">
 
-        <a class="navbar-brand fw-bold" href="/ruangnada/index.php">
+        <a class="navbar-brand fw-bold" href="/index.php">
             <span class="brand-icon">
                 <?php if (!empty($siteLogo)): ?>
-                    <img src="/ruangnada/<?= htmlspecialchars($siteLogo, ENT_QUOTES, 'UTF-8'); ?>"
+                    <img src="/<?= htmlspecialchars($siteLogo, ENT_QUOTES, 'UTF-8'); ?>"
                          alt="Logo <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?>"
                          style="width: 35px; height: 35px; object-fit: contain;">
                 <?php else: ?>
@@ -77,37 +77,37 @@ $siteDescription = $settings['footer_description'] ??
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/ruangnada/index.php#beranda">
+                    <a class="nav-link" href="/index.php#beranda">
                         Beranda
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/ruangnada/index.php#tentang">
+                    <a class="nav-link" href="/index.php#tentang">
                         Tentang
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/ruangnada/index.php#program">
+                    <a class="nav-link" href="/index.php#program">
                         Program
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/ruangnada/index.php#harga">
+                    <a class="nav-link" href="/index.php#harga">
                         Harga
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/ruangnada/login.php">
+                    <a class="nav-link" href="/login.php">
                         Masuk
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a href="/ruangnada/register.php"
+                    <a href="/register.php"
                        class="btn btn-main btn-sm px-4">
                         Daftar Sekarang
                     </a>

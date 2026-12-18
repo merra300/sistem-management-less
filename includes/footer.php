@@ -70,10 +70,10 @@ $siteName = $settings['site_name'] ?? 'Ruang Nada';
                 <h6>Navigasi</h6>
 
                 <ul class="list-unstyled footer-links">
-                    <li><a href="/ruangnada/index.php#beranda">Beranda</a></li>
-                    <li><a href="/ruangnada/index.php#tentang">Tentang</a></li>
-                    <li><a href="/ruangnada/index.php#program">Program</a></li>
-                    <li><a href="/ruangnada/index.php#harga">Harga</a></li>
+                    <li><a href="/index.php#beranda">Beranda</a></li>
+                    <li><a href="/index.php#tentang">Tentang</a></li>
+                    <li><a href="/index.php#program">Program</a></li>
+                    <li><a href="/index.php#harga">Harga</a></li>
                 </ul>
             </div>
 
@@ -82,8 +82,8 @@ $siteName = $settings['site_name'] ?? 'Ruang Nada';
                 <h6>Akun</h6>
 
                 <ul class="list-unstyled footer-links">
-                    <li><a href="/ruangnada/login.php">Masuk</a></li>
-                    <li><a href="/ruangnada/register.php">Daftar</a></li>
+                    <li><a href="/login.php">Masuk</a></li>
+                    <li><a href="/register.php">Daftar</a></li>
                 </ul>
             </div>
 
@@ -102,10 +102,10 @@ $siteName = $settings['site_name'] ?? 'Ruang Nada';
 </footer>
 
 <!-- Bootstrap JavaScript -->
-<script src="/ruangnada/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
 
 <!-- Custom JavaScript -->
-<script src="/ruangnada/assets/js/script.js"></script>
+<script src="/assets/js/script.js"></script>
 
 </body>
 </html>

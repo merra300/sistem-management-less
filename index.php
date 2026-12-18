@@ -4,14 +4,15 @@ require_once 'config.php';
 
 $db = new Database();
 
-// Fungsi untuk mengamankan output HTML
+// Fungsi keamanan output
 function h($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
 // Mengambil pengaturan website
 $settingsData = $db->sql("
-    SELECT * FROM site_settings
+    SELECT *
+    FROM site_settings
 ");
 
 $settings = [];
@@ -22,25 +23,41 @@ if (is_array($settingsData)) {
     }
 }
 
-// Mengambil semua konten landing page yang aktif
+// Mengambil semua konten landing page aktif
 $contentsData = $db->sql("
-    SELECT * FROM landing_contents
+    SELECT *
+    FROM landing_contents
     WHERE is_active = 1
     ORDER BY sort_order ASC, id ASC
 ");
 
+// Menyiapkan data setiap section
 $sections = [];
+$aboutContents = [];
 
 if (is_array($contentsData)) {
+
     foreach ($contentsData as $item) {
-        $sections[$item['section_key']] = $item;
+
+        if ($item['section_key'] == 'about') {
+
+            // Menampung semua blok Tentang Kami
+            $aboutContents[] = $item;
+
+        } else {
+
+            // Section lainnya tetap menggunakan satu konten
+            $sections[$item['section_key']] = $item;
+        }
     }
 }
 
-// Mengambil paket harga aktif
+// Mengambil harga aktif
 $pricingData = $db->sql("
-    SELECT * FROM lesson_pricing
+    SELECT *
+    FROM lesson_pricing
     WHERE is_active = 1
+    ORDER BY id DESC
     LIMIT 1
 ");
 
@@ -48,7 +65,6 @@ $pricing = $pricingData[0] ?? null;
 
 // Mengambil setiap bagian landing page
 $hero = $sections['hero'] ?? null;
-$about = $sections['about'] ?? null;
 $program = $sections['program'] ?? null;
 $offline = $sections['offline'] ?? null;
 $online = $sections['online'] ?? null;
@@ -62,6 +78,7 @@ include 'includes/header.php';
 
 <!-- HERO SECTION -->
 <?php if ($hero): ?>
+
 <section class="hero-section" id="beranda">
     <div class="container">
         <div class="row align-items-center min-vh-75">
@@ -86,18 +103,22 @@ include 'includes/header.php';
                 <div class="d-flex flex-wrap gap-3 mt-4">
 
                     <?php if (!empty($hero['button_text'])): ?>
+
                         <a href="<?= h($hero['button_link'] ?: 'register.php'); ?>"
                            class="btn btn-main btn-lg">
                             <?= h($hero['button_text']); ?>
                             <i class="bi bi-arrow-right ms-2"></i>
                         </a>
+
                     <?php endif; ?>
 
                     <?php if (!empty($hero['secondary_button_text'])): ?>
+
                         <a href="<?= h($hero['secondary_button_link'] ?: '#tentang'); ?>"
                            class="btn btn-outline-main btn-lg">
                             <?= h($hero['secondary_button_text']); ?>
                         </a>
+
                     <?php endif; ?>
 
                 </div>
@@ -108,10 +129,14 @@ include 'includes/header.php';
                 <div class="hero-visual">
 
                     <?php if (!empty($hero['image_path'])): ?>
+
                         <img src="<?= h($hero['image_path']); ?>"
                              alt="<?= h($hero['title']); ?>"
-                             class="img-fluid rounded-4">
+                             class="img-fluid rounded-4"
+                             style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
+
                     <?php else: ?>
+
                         <div class="hero-circle">
                             <i class="bi bi-music-note-list"></i>
                         </div>
@@ -131,6 +156,7 @@ include 'includes/header.php';
                             <span> • </span>
                             <span>GROW</span>
                         </div>
+
                     <?php endif; ?>
 
                 </div>
@@ -139,12 +165,14 @@ include 'includes/header.php';
         </div>
     </div>
 </section>
+
 <?php endif; ?>
 
 
-<!-- TENTANG SECTION -->
-<?php if ($about): ?>
-<section class="section-padding" id="tentang">
+<!-- TENTANG KAMI SECTION -->
+<?php foreach ($aboutContents as $index => $about): ?>
+
+<section class="section-padding" <?= $index == 0 ? 'id="tentang"' : ''; ?>>
     <div class="container">
         <div class="row align-items-center g-5">
 
@@ -152,14 +180,20 @@ include 'includes/header.php';
                 <div class="about-visual">
 
                     <?php if (!empty($about['image_path'])): ?>
+
                         <img src="<?= h($about['image_path']); ?>"
                              alt="<?= h($about['title']); ?>"
-                             class="img-fluid rounded-4">
+                             class="img-fluid rounded-4"
+                             style="width: 100%; height: 350px; object-fit: cover;">
+
                     <?php else: ?>
+
                         <i class="bi bi-guitar"></i>
+
                         <span class="about-decoration">
                             <?= h($siteName); ?>
                         </span>
+
                     <?php endif; ?>
 
                 </div>
@@ -168,9 +202,11 @@ include 'includes/header.php';
             <div class="col-lg-6">
 
                 <?php if (!empty($about['subtitle'])): ?>
+
                     <span class="section-label">
                         <?= h($about['subtitle']); ?>
                     </span>
+
                 <?php endif; ?>
 
                 <h2 class="section-title mt-2">
@@ -182,10 +218,12 @@ include 'includes/header.php';
                 </p>
 
                 <?php if (!empty($about['button_text'])): ?>
+
                     <a href="<?= h($about['button_link'] ?: 'register.php'); ?>"
                        class="btn btn-main mt-3">
                         <?= h($about['button_text']); ?>
                     </a>
+
                 <?php endif; ?>
 
             </div>
@@ -193,110 +231,138 @@ include 'includes/header.php';
         </div>
     </div>
 </section>
-<?php endif; ?>
+
+<?php endforeach; ?>
 
 
 <!-- PROGRAM SECTION -->
 <?php if ($program || $offline || $online): ?>
+
 <section class="section-padding program-section" id="program">
     <div class="container">
 
         <?php if ($program): ?>
-        <div class="text-center mb-5">
 
-            <?php if (!empty($program['subtitle'])): ?>
-                <span class="section-label">
-                    <?= h($program['subtitle']); ?>
-                </span>
-            <?php endif; ?>
+            <div class="text-center mb-5">
 
-            <h2 class="section-title mt-2">
-                <?= h($program['title']); ?>
-            </h2>
+                <?php if (!empty($program['subtitle'])): ?>
 
-            <p class="section-description">
-                <?= h($program['content']); ?>
-            </p>
+                    <span class="section-label">
+                        <?= h($program['subtitle']); ?>
+                    </span>
 
-        </div>
+                <?php endif; ?>
+
+                <h2 class="section-title mt-2">
+                    <?= h($program['title']); ?>
+                </h2>
+
+                <p class="section-description">
+                    <?= h($program['content']); ?>
+                </p>
+
+            </div>
+
         <?php endif; ?>
 
         <div class="row g-4">
 
             <?php if ($offline): ?>
-            <div class="col-md-6">
-                <div class="program-card h-100">
 
-                    <?php if (!empty($offline['image_path'])): ?>
-                        <img src="<?= h($offline['image_path']); ?>"
-                             alt="<?= h($offline['title']); ?>"
-                             class="img-fluid rounded-4 mb-3">
-                    <?php else: ?>
-                        <div class="program-icon">
-                            <i class="bi bi-house-door"></i>
-                        </div>
-                    <?php endif; ?>
+                <div class="col-md-6">
+                    <div class="program-card h-100">
 
-                    <h4><?= h($offline['title']); ?></h4>
+                        <?php if (!empty($offline['image_path'])): ?>
 
-                    <p><?= nl2br(h($offline['content'])); ?></p>
+                            <img src="<?= h($offline['image_path']); ?>"
+                                 alt="<?= h($offline['title']); ?>"
+                                 class="img-fluid rounded-4 mb-3"
+                                 style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
 
-                    <?php if (!empty($offline['subtitle'])): ?>
-                        <span class="program-tag">
-                            <?= h($offline['subtitle']); ?>
-                        </span>
-                    <?php endif; ?>
+                        <?php else: ?>
 
+                            <div class="program-icon">
+                                <i class="bi bi-house-door"></i>
+                            </div>
+
+                        <?php endif; ?>
+
+                        <h4><?= h($offline['title']); ?></h4>
+
+                        <p><?= nl2br(h($offline['content'])); ?></p>
+
+                        <?php if (!empty($offline['subtitle'])): ?>
+
+                            <span class="program-tag">
+                                <?= h($offline['subtitle']); ?>
+                            </span>
+
+                        <?php endif; ?>
+
+                    </div>
                 </div>
-            </div>
+
             <?php endif; ?>
 
 
             <?php if ($online): ?>
-            <div class="col-md-6">
-                <div class="program-card h-100">
 
-                    <?php if (!empty($online['image_path'])): ?>
-                        <img src="<?= h($online['image_path']); ?>"
-                             alt="<?= h($online['title']); ?>"
-                             class="img-fluid rounded-4 mb-3">
-                    <?php else: ?>
-                        <div class="program-icon">
-                            <i class="bi bi-camera-video"></i>
-                        </div>
-                    <?php endif; ?>
+                <div class="col-md-6">
+                    <div class="program-card h-100">
 
-                    <h4><?= h($online['title']); ?></h4>
+                        <?php if (!empty($online['image_path'])): ?>
 
-                    <p><?= nl2br(h($online['content'])); ?></p>
+                            <img src="<?= h($online['image_path']); ?>"
+                                 alt="<?= h($online['title']); ?>"
+                                 class="img-fluid rounded-4 mb-3"
+                                 style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
 
-                    <?php if (!empty($online['subtitle'])): ?>
-                        <span class="program-tag">
-                            <?= h($online['subtitle']); ?>
-                        </span>
-                    <?php endif; ?>
+                        <?php else: ?>
 
+                            <div class="program-icon">
+                                <i class="bi bi-camera-video"></i>
+                            </div>
+
+                        <?php endif; ?>
+
+                        <h4><?= h($online['title']); ?></h4>
+
+                        <p><?= nl2br(h($online['content'])); ?></p>
+
+                        <?php if (!empty($online['subtitle'])): ?>
+
+                            <span class="program-tag">
+                                <?= h($online['subtitle']); ?>
+                            </span>
+
+                        <?php endif; ?>
+
+                    </div>
                 </div>
-            </div>
+
             <?php endif; ?>
 
         </div>
     </div>
 </section>
+
 <?php endif; ?>
 
 
 <!-- HARGA SECTION -->
 <?php if ($priceSection && $pricing): ?>
+
 <section class="section-padding" id="harga">
     <div class="container">
 
         <div class="text-center mb-5">
 
             <?php if (!empty($priceSection['subtitle'])): ?>
+
                 <span class="section-label">
                     <?= h($priceSection['subtitle']); ?>
                 </span>
+
             <?php endif; ?>
 
             <h2 class="section-title mt-2">
@@ -373,6 +439,7 @@ include 'includes/header.php';
 
     </div>
 </section>
+
 <?php endif; ?>
 
 
